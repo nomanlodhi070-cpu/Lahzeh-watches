@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RoyalX Watches – Lahore's premier luxury watch destination. Shop, service, and discover timepieces of distinction in Chandrai, Lahore." />
+  <meta name="keywords" content="luxury watches Lahore, watch shop Lahore, RoyalX Watches, Swiss watches Pakistan, watch repair Lahore" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="RoyalX Watches – Lahore's Luxury Watch Destination" />
+  <meta property="og:description" content="Premium timepieces, expert service, and an unmatched selection in Chandrai, Lahore." />
+  <meta property="og:type" content="website" />
+  <title>RoyalX Watches | Lahore's Premier Timepiece Destination</title>
+
+  <!-- Google Fonts: Cormorant (display) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================
+       DESIGN TOKENS
+    ============================ */
+    :root {
+      --gold:        #C9A84C;
+      --gold-light:  #E8C97A;
+      --gold-dark:   #8B6914;
+      --obsidian:    #0D0D0D;
+      --ink:         #141414;
+      --charcoal:    #1E1E1E;
+      --slate:       #2A2A2A;
+      --smoke:       #9A9A9A;
+      --pearl:       #F5F2EC;
+      --white:       #FFFFFF;
+
+      --ff-display: 'Cormorant Garamond', Georgia, serif;
+      --ff-body:    'Inter', system-ui, sans-serif;
+
+      --transition: 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+      --radius: 4px;
+    }
+
+    /* ============================
+       RESET & BASE
+    ============================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--obsidian);
+      color: var(--pearl);
+      font-family: var(--ff-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ============================
+       SCROLL REVEAL
+    ============================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ============================
+       NAV
+    ============================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      transition: background var(--transition);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo svg {
+      width: 36px; height: 36px;
+    }
+    .nav-logo-text {
+      font-family: var(--ff-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+    .nav-logo-text span { color: var(--white); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 9px 22px;
+      font-size: 0.75rem;
+      font-family: var(--ff-body);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--obsidian); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--gold);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px; left: 0; right: 0;
+      background: rgba(13,13,13,0.97);
+      backdrop-filter: blur(14px);
+      padding: 2rem 5%;
+      flex-direction: column;
+      gap: 1.5rem;
+      z-index: 999;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ============================
+       HERO
+    ============================ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--obsidian);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      text-align: center;
+      padding: 0 5%;
+      padding-top: 70px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.8rem;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+    .hero-title {
+      font-family: var(--ff-display);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-weight: 300;
+      color: var(--smoke);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--obsidian);
+      padding: 14px 36px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--pearl);
+      padding: 14px 36px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid rgba(245,242,236,0.25);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: border-color var(--transition), color var(--transition), transform var(--transition);
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* Watch ring illustration */
+    .hero-watch {
+      margin: 3rem auto 0;
+      width: clamp(180px, 30vw, 280px);
+      height: clamp(180px, 30vw, 280px);
+      position: relative;
+    }
+    .hero-watch svg {
+      width: 100%; height: 100%;
+      filter: drop-shadow(0 0 40px rgba(201,168,76,0.25));
+      animation: watchRotate 20s linear infinite;
+    }
+    @keyframes watchRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .hero-watch-face {
+      position: absolute;
+      inset: 15%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--charcoal), var(--ink));
+      border: 1px solid rgba(201,168,76,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-watch-face span {
+      font-family: var(--ff-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--smoke);
+    }
+    .hero-scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; } 50% { opacity: 1; }
+    }
+
+    /* ============================
+       SECTION SHARED
+    ============================ */
+    section {
+      padding: 100px 5%;
+    }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--smoke);
+      max-width: 540px;
+      line-height: 1.8;
+    }
+    .gold-divider {
+      width: 48px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 1.5rem 0;
+    }
+
+    /* ============================
+       STATS BAR
+    ============================ */
+    #stats {
+      background: var(--charcoal);
+      padding: 50px 5%;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .stat-item {}
+    .stat-number {
+      font-family: var(--ff-display);
+      font-size: clamp(2.4rem, 5vw, 3.5rem);
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      margin-top: 0.5rem;
+    }
+
+    /* ============================
+       SERVICES
+    ============================ */
+    #services {
+      background: var(--ink);
+    }
+    .services-header {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(201,168,76,0.1);
+    }
+    .service-card {
+      background: var(--ink);
+      padding: 2.8rem 2.2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background var(--transition);
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .service-card:hover { background: var(--charcoal); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 44px; height: 44px;
+      margin-bottom: 1.5rem;
+      color: var(--gold);
+    }
+    .service-title {
+      font-family: var(--ff-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin-bottom: 0.8rem;
+    }
+    .service-desc {
+      font-size: 0.88rem;
+      color: var(--smoke);
+      line-height: 1.75;
+    }
+    .service-number {
+      position: absolute;
+      top: 2rem; right: 2rem;
+      font-family: var(--ff-display);
+      font-size: 3rem;
+      font-weight: 300;
+      color: rgba(201,168,76,0.08);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* ============================
+       PRODUCTS
+    ============================ */
+    #products {
+      background: var(--obsidian);
+    }
+    .products-header {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: var(--charcoal);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.08);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201,168,76,0.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .product-visual {
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-visual svg {
+      transition: transform 0.6s ease;
+    }
+    .product-card:hover .product-visual svg { transform: scale(1.05); }
+    .product-badge {
+      position: absolute;
+      top: 14px; right: 14px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--obsidian);
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+    .product-info {
+      padding: 1.5rem;
+    }
+    .product-brand {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .product-name {
+      font-family: var(--ff-display);
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin-bottom: 0.6rem;
+    }
+    .product-desc {
+      font-size: 0.82rem;
+      color: var(--smoke);
+      margin-bottom: 1.2rem;
+      line-height: 1.6;
+    }
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .product-price {
+      font-family: var(--ff-display);
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+    .product-price span {
+      font-size: 0.75rem;
+      color: var(--smoke);
+      font-family: var(--ff-body);
+    }
+    .product-btn {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 8px 18px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      background: none;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    .product-btn:hover { background: var(--gold); color: var(--obsidian); border-color: var(--gold); }
+
+    /* ============================
+       ABOUT
+    ============================ */
+    #about {
+      background: var(--charcoal);
+    }
+    .about-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-frame {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--slate);
+      border-radius: var(--radius);
+      border: 1px solid rgba(201,168,76,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-frame-accent {
+      position: absolute;
+      top: -12px; left: -12px;
+      width: 80%; height: 80%;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius);
+      pointer-events: none;
+    }
+    .about-frame-accent2 {
+      position: absolute;
+      bottom: -12px; right: -12px;
+      width: 60%; height: 60%;
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: var(--radius);
+      pointer-events: none;
+    }
+    .about-text {}
+    .about-quote {
+      font-family: var(--ff-display);
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--pearl);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--gold);
+    }
+    .about-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .about-feature-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+    .about-feature-text {
+      font-size: 0.9rem;
+      color: var(--smoke);
+      line-height: 1.6;
+    }
+    .about-feature-text strong { color: var(--pearl); font-weight: 500; }
+
+    /* ============================
+       REVIEWS
+    ============================ */
+    #reviews {
+      background: var(--ink);
+    }
+    .reviews-header {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .review-card {
+      background: var(--charcoal);
+      border: 1px solid rgba(201,168,76,0.08);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: border-color var(--transition);
+    }
+    .review-card:hover { border-color: rgba(201,168,76,0.25); }
+    .review-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 1.2rem;
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+    .review-text {
+      font-family: var(--ff-display);
+      font-size: 1.05rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--pearl);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .review-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--slate);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .review-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--pearl);
+    }
+    .review-date {
+      font-size: 0.72rem;
+      color: var(--smoke);
+    }
+
+    /* ============================
+       FAQ
+    ============================ */
+    #faq {
+      background: var(--obsidian);
+    }
+    .faq-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .faq-item {
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      padding: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-family: var(--ff-body);
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--pearl);
+      transition: color var(--transition);
+    }
+    .faq-question:hover { color: var(--gold); }
+    .faq-icon {
+      width: 20px; height: 20px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--transition), border-color var(--transition);
+      color: var(--gold);
+      font-size: 0.8rem;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      border-color: var(--gold);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 400px; padding-bottom: 1.5rem; }
+    .faq-answer p {
+      font-size: 0.9rem;
+      color: var(--smoke);
+      line-height: 1.8;
+    }
+
+    /* ============================
+       CONTACT
+    ============================ */
+    #contact {
+      background: var(--charcoal);
+    }
+    .contact-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info {}
+    .contact-detail {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      align-items: flex-start;
+    }
+    .contact-detail-icon {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .contact-detail-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+    .contact-detail-value {
+      font-size: 0.9rem;
+      color: var(--smoke);
+      line-height: 1.6;
+    }
+    .contact-detail-value a { color: var(--smoke); transition: color var(--transition); }
+    .contact-detail-value a:hover { color: var(--gold); }
+    .map-frame {
+      width: 100%;
+      height: 200px;
+      background: var(--slate);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.12);
+      margin-top: 2rem;
+    }
+    .map-frame iframe {
+      width: 100%; height: 100%;
+      border: none;
+      filter: grayscale(80%) invert(90%) contrast(90%) brightness(0.85);
+    }
+    .contact-form {}
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      margin-bottom: 0.5rem;
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      background: var(--slate);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-family: var(--ff-body);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--pearl);
+      outline: none;
+      transition: border-color var(--transition);
+      appearance: none;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(154,154,154,0.5); }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: rgba(201,168,76,0.5);
+    }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-status {
+      font-size: 0.85rem;
+      margin-top: 0.8rem;
+      min-height: 1.2rem;
+    }
+    .form-status.success { color: #5DBE8A; }
+    .form-status.error { color: #E06B6B; }
+
+    /* ============================
+       MAP SECTION
+    ============================ */
+    #map-section {
+      background: var(--obsidian);
+      padding: 60px 5%;
+    }
+    .map-section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .map-section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .big-map {
+      width: 100%;
+      height: 400px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.15);
+    }
+    .big-map iframe {
+      width: 100%; height: 100%; border: none;
+      filter: grayscale(70%) invert(88%) contrast(90%) brightness(0.85);
+    }
+
+    /* ============================
+       SOCIAL / WHATSAPP
+    ============================ */
+    #social-banner {
+      background: var(--charcoal);
+      padding: 60px 5%;
+      text-align: center;
+      border-top: 1px solid rgba(201,168,76,0.08);
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 10px 22px;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--smoke);
+      text-transform: uppercase;
+      transition: all var(--transition);
+    }
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,168,76,0.05);
+    }
+    .social-link svg { width: 16px; height: 16px; }
+
+    /* WhatsApp FAB */
+    .whatsapp-fab {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 24px rgba(37,211,102,0.35);
+      z-index: 999;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .whatsapp-fab:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 32px rgba(37,211,102,0.5);
+    }
+    .whatsapp-fab svg { width: 28px; height: 28px; fill: white; }
+
+    /* ============================
+       FOOTER
+    ============================ */
+    footer {
+      background: var(--obsidian);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 60px 5% 30px;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand {}
+    .footer-logo {
+      font-family: var(--ff-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .footer-logo span { color: var(--white); }
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: var(--smoke);
+      line-height: 1.7;
+      max-width: 260px;
+    }
+    .footer-heading {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--smoke);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(201,168,76,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(154,154,154,0.5);
+    }
+
+    /* ============================
+       RESPONSIVE
+    ============================ */
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { display: none; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 70px 5%; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .products-header { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .hero-watch svg, .hero-scroll-line {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========================= NAV ========================= -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <!-- Crown SVG logo -->
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="17" stroke="#C9A84C" stroke-width="1"/>
+      <circle cx="18" cy="18" r="13" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="2 2"/>
+      <path d="M9 22 L13 14 L18 19 L23 14 L27 22 Z" fill="#C9A84C"/>
+      <circle cx="9" cy="22" r="1.5" fill="#C9A84C"/>
+      <circle cx="18" cy="19" r="1.5" fill="#C9A84C"/>
+      <circle cx="27" cy="22" r="1.5" fill="#C9A84C"/>
+    </svg>
+    <div class="nav-logo-text">ROYAL<span>X</span></div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <a href="#contact" class="nav-cta">Visit Us</a>
+
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#products" onclick="closeMobile()">Collection</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- ========================= HERO ========================= -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Chandrai, Lahore · Est. Since Day One</div>
+    <h1 class="hero-title">
+      Time Is the<br /><em>Ultimate Luxury</em>
+    </h1>
+    <p class="hero-subtitle">
+      RoyalX Watches brings Lahore's finest selection of luxury timepieces — from iconic Swiss heritage to bold contemporary designs — with expert service you can trust.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Explore Collection</a>
+      <a href="#contact" class="btn-outline">Visit Our Store</a>
+    </div>
+    <!-- Watch illustration -->
+    <div class="hero-watch">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="96" stroke="#C9A84C" stroke-width="0.5" fill="none" stroke-dasharray="4 6"/>
+        <circle cx="100" cy="100" r="88" stroke="#C9A84C" stroke-width="0.3" fill="none"/>
+        <!-- tick marks -->
+        <g stroke="#C9A84C" stroke-width="1">
+          <line x1="100" y1="14" x2="100" y2="22" opacity="0.7"/>
+          <line x1="100" y1="178" x2="100" y2="186" opacity="0.7"/>
+          <line x1="14" y1="100" x2="22" y2="100" opacity="0.7"/>
+          <line x1="178" y1="100" x2="186" y2="100" opacity="0.7"/>
+        </g>
+        <!-- crown at 3 o'clock -->
+        <rect x="186" y="96" width="10" height="8" rx="2" fill="#C9A84C" opacity="0.5"/>
+      </svg>
+      <div class="hero-watch-face">
+        <span>RX</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ========================= STATS ========================= -->
+<div id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-number">500+</div>
+      <div class="stat-label">Timepieces in Stock</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number">10+</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number">50+</div>
+      <div class="stat-label">Luxury Brands</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number">5★</div>
+      <div class="stat-label">Customer Rating</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= SERVICES ========================= -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Premium <em>Watch Services</em></h2>
+    <div class="gold-divider"></div>
+    <p class="section-desc">From curated luxury acquisitions to expert repairs — every service at RoyalX is delivered with the precision and care your timepiece deserves.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-number">01</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <div class="service-title">Luxury Watch Sales</div>
+      <p class="service-desc">An expertly curated collection of Swiss, Japanese, and international luxury brands. Genuine, authenticated, and ready to be yours.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-number">02</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <div class="service-title">Expert Watch Repair</div>
+      <p class="service-desc">Battery replacement, movement servicing, strap changes, and full mechanical overhauls — handled by seasoned watchmakers.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-number">03</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <div class="service-title">Watch Straps & Accessories</div>
+      <p class="service-desc">Premium leather, metal, and rubber straps across all widths and finishes, plus bezels, links, and care products.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-number">04</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div class="service-title">Authenticity Verification</div>
+      <p class="service-desc">Every piece we sell is verified genuine. We also provide independent authentication services for pre-owned acquisitions.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-number">05</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      <div class="service-title">Pre-Owned & Trade-In</div>
+      <p class="service-desc">Upgrade your collection. Trade in your current piece and unlock a curated selection of certified pre-owned luxury watches.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-number">06</div>
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      <div class="service-title">Corporate & Gift Orders</div>
+      <p class="service-desc">Bulk and bespoke gifting solutions for corporate clients, with engraving, luxury packaging, and dedicated account management.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= PRODUCTS ========================= -->
+<section id="products">
+  <div class="products-header">
+    <div class="reveal">
+      <div class="section-label">Our Collection</div>
+      <h2 class="section-title">Timepieces of<br /><em>Distinction</em></h2>
+      <div class="gold-divider"></div>
+    </div>
+    <a href="#contact" class="btn-outline reveal">View Full Collection</a>
+  </div>
+
+  <div class="products-grid">
+    <!-- Card 1 -->
+    <div class="product-card reveal">
+      <div class="product-visual" style="background: linear-gradient(135deg, #1a1a1a, #2a2a1a);">
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="60" fill="#1C1C0E" stroke="#C9A84C" stroke-width="1.5"/>
+          <circle cx="70" cy="70" r="52" fill="none" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 5"/>
+          <rect x="66" y="16" width="8" height="4" rx="2" fill="#C9A84C" opacity="0.4"/>
+          <line x1="70" y1="70" x2="70" y2="36" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="70" y1="70" x2="95" y2="58" stroke="#E8C97A" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="70" cy="70" r="4" fill="#C9A84C"/>
+          <text x="70" y="90" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="8" fill="#C9A84C" letter-spacing="2">ROYALX</text>
+        </svg>
+        <div class="product-badge">Bestseller</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Automatic Series</div>
+        <div class="product-name">Sovereign Classic</div>
+        <p class="product-desc">Sapphire crystal · 42mm · Automatic movement · 100m water resistance</p>
+        <div class="product-footer">
+          <div class="product-price">PKR 45,000 <span>onwards</span></div>
+          <button class="product-btn" onclick="openWhatsApp('Sovereign Classic')">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card reveal">
+      <div class="product-visual" style="background: linear-gradient(135deg, #0d1a1a, #0a1010);">
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="60" fill="#0A1010" stroke="#C9A84C" stroke-width="1.5"/>
+          <circle cx="70" cy="70" r="46" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+          <circle cx="70" cy="70" r="52" fill="none" stroke="rgba(201,168,76,0.15)" stroke-width="0.5"/>
+          <rect x="66" y="16" width="8" height="4" rx="2" fill="#C9A84C" opacity="0.4"/>
+          <line x1="70" y1="70" x2="56" y2="34" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="70" y1="70" x2="98" y2="62" stroke="#E8C97A" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="70" cy="70" r="4" fill="#C9A84C"/>
+          <circle cx="70" cy="70" r="2" fill="#0A1010"/>
+          <text x="70" y="90" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="8" fill="#C9A84C" letter-spacing="2">ROYALX</text>
+        </svg>
+        <div class="product-badge">New In</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Diver Series</div>
+        <div class="product-name">Abyss Commander</div>
+        <p class="product-desc">Ceramic bezel · 44mm · Swiss automatic · 300m water resistance</p>
+        <div class="product-footer">
+          <div class="product-price">PKR 85,000 <span>onwards</span></div>
+          <button class="product-btn" onclick="openWhatsApp('Abyss Commander')">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card reveal">
+      <div class="product-visual" style="background: linear-gradient(135deg, #1a1015, #0e0a12);">
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <rect x="48" y="18" width="44" height="104" rx="14" fill="#1a1015" stroke="#C9A84C" stroke-width="1.5"/>
+          <rect x="54" y="30" width="32" height="32" rx="4" fill="none" stroke="rgba(201,168,76,0.4)" stroke-width="0.5"/>
+          <line x1="70" y1="46" x2="70" y2="36" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="70" y1="46" x2="80" y2="43" stroke="#E8C97A" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="70" cy="46" r="2.5" fill="#C9A84C"/>
+          <text x="70" y="78" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="7" fill="#C9A84C" letter-spacing="1.5">ROYALX</text>
+          <rect x="58" y="85" width="24" height="3" rx="1.5" fill="rgba(201,168,76,0.15)"/>
+          <rect x="58" y="92" width="18" height="3" rx="1.5" fill="rgba(201,168,76,0.1)"/>
+        </svg>
+        <div class="product-badge">Ladies</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Elegance Series</div>
+        <div class="product-name">Empress Slim</div>
+        <p class="product-desc">Diamond indices · 36mm · Quartz · Rose gold PVD case</p>
+        <div class="product-footer">
+          <div class="product-price">PKR 55,000 <span>onwards</span></div>
+          <button class="product-btn" onclick="openWhatsApp('Empress Slim')">Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card reveal">
+      <div class="product-visual" style="background: linear-gradient(135deg, #121218, #0d0d15);">
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="60" fill="#0D0D15" stroke="#C9A84C" stroke-width="1.5"/>
+          <circle cx="70" cy="70" r="48" fill="none" stroke="rgba(201,168,76,0.2)" stroke-width="0.5"/>
+          <rect x="66" y="16" width="8" height="4" rx="2" fill="#C9A84C" opacity="0.4"/>
+          <!-- chronograph sub-dials -->
+          <circle cx="70" cy="52" r="10" fill="none" stroke="rgba(201,168,76,0.25)" stroke-width="0.5"/>
+          <circle cx="50" cy="73" r="8" fill="none" stroke="rgba(201,168,76,0.25)" stroke-width="0.5"/>
+          <circle cx="90" cy="73" r="8" fill="none" stroke="rgba(201,168,76,0.25)" stroke-width="0.5"/>
+          <line x1="70" y1="70" x2="65" y2="35" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="70" y1="70" x2="94" y2="60" stroke="#E8C97A" stroke-width="1" stroke-linecap="round"/>
+          <line x1="70" y1="70" x2="70" y2="95" stroke="#C9A84C" stroke-width="0.7" stroke-linecap="round" opacity="0.5"/>
+          <circle cx="70" cy="70" r="3.5" fill="#C9A84C"/>
+          <text x="70" y="92" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="7" fill="#C9A84C" letter-spacing="2">ROYALX</text>
+        </svg>
+        <div class="product-badge">Limited</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">Chronograph Series</div>
+        <div class="product-name">Grand Complication</div>
+        <p class="product-desc">Chronograph · 43mm · ETA movement · Triple calendar display</p>
+        <div class="product-footer">
+          <div class="product-price">PKR 120,000 <span>onwards</span></div>
+          <button class="product-btn" onclick="openWhatsApp('Grand Complication')">Enquire</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= ABOUT ========================= -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-frame">
+        <div class="about-frame-accent"></div>
+        <div class="about-frame-accent2"></div>
+        <!-- Large watch face SVG -->
+        <svg width="240" height="240" viewBox="0 0 240 240" style="filter:drop-shadow(0 0 30px rgba(201,168,76,0.2))">
+          <circle cx="120" cy="120" r="110" fill="#141414" stroke="#C9A84C" stroke-width="1"/>
+          <circle cx="120" cy="120" r="96" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="0.5" stroke-dasharray="4 6"/>
+          <!-- Hour marks -->
+          <g stroke="#C9A84C" stroke-width="1.5">
+            <line x1="120" y1="28" x2="120" y2="42"/>
+            <line x1="120" y1="198" x2="120" y2="212"/>
+            <line x1="28" y1="120" x2="42" y2="120"/>
+            <line x1="198" y1="120" x2="212" y2="120"/>
+          </g>
+          <g stroke="rgba(201,168,76,0.4)" stroke-width="0.7">
+            <line x1="175" y1="36" x2="169" y2="48"/>
+            <line x1="204" y1="65" x2="193" y2="71"/>
+            <line x1="204" y1="175" x2="193" y2="169"/>
+            <line x1="175" y1="204" x2="169" y2="192"/>
+            <line x1="65" y1="204" x2="71" y2="192"/>
+            <line x1="36" y1="175" x2="48" y2="169"/>
+            <line x1="36" y1="65" x2="48" y2="71"/>
+            <line x1="65" y1="36" x2="71" y2="48"/>
+          </g>
+          <line x1="120" y1="120" x2="120" y2="62" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="120" y1="120" x2="158" y2="102" stroke="#E8C97A" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="120" y1="120" x2="100" y2="158" stroke="rgba(201,168,76,0.5)" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="120" cy="120" r="6" fill="#C9A84C"/>
+          <circle cx="120" cy="120" r="3" fill="#141414"/>
+          <text x="120" y="148" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="12" fill="#C9A84C" letter-spacing="4">ROYALX</text>
+          <text x="120" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="rgba(201,168,76,0.5)" letter-spacing="2">LAHORE</text>
+          <!-- crown -->
+          <rect x="222" y="116" width="14" height="8" rx="3" fill="rgba(201,168,76,0.3)"/>
+        </svg>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Lahore's <em>Most Trusted</em><br />Watch Destination</h2>
+      <div class="gold-divider"></div>
+      <p class="about-quote">"Every timepiece carries a story. At RoyalX, we help you find the one that tells yours."</p>
+      <p class="section-desc">Nestled in Chandrai, Lahore, RoyalX Watches was born from a single conviction — that the right watch is more than an accessory; it is an extension of character. We combine an unrivalled selection with the expertise and integrity that serious collectors and first-time buyers alike deserve.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-dot"></div>
+          <div class="about-feature-text"><strong>Authenticated Inventory.</strong> Every piece is sourced and verified before it reaches our display.</div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-dot"></div>
+          <div class="about-feature-text"><strong>Expert Advice.</strong> Our team are enthusiasts — not just salespeople. We guide you to the right choice.</div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-dot"></div>
+          <div class="about-feature-text"><strong>After-sale Service.</strong> We stand behind every sale with ongoing maintenance and support.</div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-dot"></div>
+          <div class="about-feature-text"><strong>Lahore's Widest Selection.</strong> 500+ timepieces across 50+ brands, always in stock and ready to wear.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= REVIEWS ========================= -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div class="section-label">Client Voices</div>
+    <h2 class="section-title">What Our Customers <em>Say</em></h2>
+    <div class="gold-divider"></div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Absolutely phenomenal service. I came in looking for a gift for my father and left with a stunning piece that he treasures every day. The staff took time to understand what I needed — no pressure, just genuine expertise."</p>
+      <div class="review-author">
+        <div class="review-avatar">AK</div>
+        <div>
+          <div class="review-name">Ahmed Khalid</div>
+          <div class="review-date">Google Review · 2 weeks ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Got my vintage Seiko serviced here. The turnaround was fast, the price was fair, and it came back running better than it did new. This is the only place I'll trust with my watches in Lahore."</p>
+      <div class="review-author">
+        <div class="review-avatar">SB</div>
+        <div>
+          <div class="review-name">Sara Baig</div>
+          <div class="review-date">Google Review · 1 month ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"RoyalX has the best selection of watches I've seen anywhere in Pakistan. The showroom is beautiful, the team is knowledgeable, and the prices are honest. I've now bought three watches from them."</p>
+      <div class="review-author">
+        <div class="review-avatar">OM</div>
+        <div>
+          <div class="review-name">Omar Mirza</div>
+          <div class="review-date">Google Review · 3 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Ordered a corporate gift set for our team event. The process was seamless, the packaging was impeccable, and delivery was on time. RoyalX is our go-to for all premium gifting needs."</p>
+      <div class="review-author">
+        <div class="review-avatar">HF</div>
+        <div>
+          <div class="review-name">Hira Farooq</div>
+          <div class="review-date">Google Review · 4 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I brought in a watch I'd bought elsewhere to check if it was genuine. They verified it thoroughly and charged nothing for the peace of mind. That kind of honesty is rare — RoyalX has earned my loyalty."</p>
+      <div class="review-author">
+        <div class="review-avatar">ZR</div>
+        <div>
+          <div class="review-name">Zain Rauf</div>
+          <div class="review-date">Google Review · 5 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Traded in my old watch for a newer model and the process was transparent from start to finish. Fair valuation, no haggling games. The new piece fits me perfectly and I couldn't be happier."</p>
+      <div class="review-author">
+        <div class="review-avatar">MI</div>
+        <div>
+          <div class="review-name">Mohsin Iqbal</div>
+          <div class="review-date">Google Review · 6 months ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= FAQ ========================= -->
+<section id="faq">
+  <div class="faq-wrap">
+    <div class="faq-header reveal">
+      <div class="section-label">Got Questions?</div>
+      <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+      <div class="gold-divider" style="margin: 1.5rem auto;"></div>
+    </div>
+    <div id="faqList">
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Are all watches at RoyalX authentic and genuine?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><p>Absolutely. Every timepiece we sell goes through a rigorous authentication process before entering our inventory. We source directly from authorised distributors and certified suppliers — your peace of mind is our priority. We also offer independent verification for any watch you wish to check.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do you offer watch repairs and servicing?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><p>Yes. We provide a full range of watch services including battery replacement, strap fitting, crystal replacement, pressure testing, and complete mechanical movement overhauls. Our skilled watchmakers handle both quartz and automatic movements with care and precision.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Can I trade in my current watch for a new one?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><p>Yes! We offer a transparent trade-in programme. Bring your current watch in for evaluation and we'll provide a fair market valuation. You can apply that value towards any new or pre-owned piece in our collection. No hidden deductions.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What brands do you carry?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><p>We carry over 50 brands spanning Swiss heritage, Japanese precision, and contemporary luxury. Our range includes Seiko, Casio, Orient, Citizen, Tissot, Longines, TAG Heuer, and many more. Visit our store or contact us for a current stock list tailored to your preferences.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do you offer instalment or payment plans?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><p>Yes, we work with various payment solutions for qualified customers. Contact us directly to discuss available options based on the piece you're interested in. We want to make owning your ideal watch as accessible as possible.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How can I reach you for a custom or corporate order?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer"><p>Simply fill out the contact form on this page, send us a WhatsApp message using the button below, or visit us in person at our Chandrai, Lahore showroom. For corporate bulk orders, we also offer dedicated account management and custom packaging.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= CONTACT ========================= -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Visit <em>Our</em> Showroom</h2>
+      <div class="gold-divider"></div>
+      <p class="section-desc" style="margin-bottom: 2.5rem;">We'd love to welcome you in person. Whether you're buying, servicing, or simply exploring — the RoyalX showroom is open and ready.</p>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-detail-label">Address</div>
+          <div class="contact-detail-value">C8JM+4GW, Chandrai, Lahore, Pakistan</div>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <div class="contact-detail-label">Phone</div>
+          <div class="contact-detail-value"><a href="tel:[CLIENT PHONE]">[CLIENT PHONE]</a></div>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="contact-detail-label">Email</div>
+          <div class="contact-detail-value"><a href="mailto:[CLIENT EMAIL]">[CLIENT EMAIL]</a></div>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="contact-detail-label">Hours</div>
+          <div class="contact-detail-value">Mon – Sat: 10:00 AM – 9:00 PM<br />Sunday: 12:00 PM – 7:00 PM</div>
+        </div>
+      </div>
+
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3403.8!2d74.3!3d31.55!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190700219ea3d1%3A0xea3c6f18256b8906!2sRoyalX%20Watches!5e0!3m2!1sen!2s!4v1"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="RoyalX Watches Location">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <div class="section-label">Send a Message</div>
+      <h3 style="font-family:var(--ff-display);font-size:1.8rem;font-weight:300;margin-bottom:2rem;">How Can We <em style="font-style:italic;color:var(--gold);">Help You?</em></h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" id="fname" placeholder="Hamza" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" id="lname" placeholder="Khan" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="femail" placeholder="hamza@email.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone</label>
+        <input type="tel" class="form-input" id="fphone" placeholder="+92 300 0000000" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Enquiry Type</label>
+        <select class="form-select" id="fenquiry">
+          <option value="">Select a topic…</option>
+          <option>New Watch Purchase</option>
+          <option>Watch Repair / Service</option>
+          <option>Trade-In / Valuation</option>
+          <option>Corporate / Gift Order</option>
+          <option>Authenticity Verification</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" id="fmessage" placeholder="Tell us what you're looking for…"></textarea>
+      </div>
+      <button class="btn-primary" onclick="submitForm()" style="width:100%;text-align:center;">Send Message</button>
+      <div class="form-status" id="formStatus"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= BIG MAP ========================= -->
+<div id="map-section">
+  <div class="map-section-inner">
+    <div class="map-section-title reveal">
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title">We're in <em>Chandrai, Lahore</em></h2>
+    </div>
+    <div class="big-map reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3403.8!2d74.3!3d31.55!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190700219ea3d1%3A0xea3c6f18256b8906!2sRoyalX%20Watches!5e0!3m2!1sen!2s!4v1"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="RoyalX Watches Lahore Map">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= SOCIAL BANNER ========================= -->
+<div id="social-banner">
+  <div class="reveal">
+    <div class="section-label" style="display:inline-block;">Follow Our Journey</div>
+    <h3 style="font-family:var(--ff-display);font-size:1.8rem;font-weight:300;margin-top:0.5rem;">Connect With <em style="font-style:italic;color:var(--gold);">RoyalX</em></h3>
+  </div>
+  <div class="social-links">
+    <a href="https://www.instagram.com/royalxwatch" target="_blank" rel="noopener" class="social-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      Instagram
+    </a>
+    <a href="https://www.facebook.com/royalxwatch" target="_blank" rel="noopener" class="social-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      Facebook
+    </a>
+    <a href="https://wa.me/[CLIENT PHONE]" target="_blank" rel="noopener" class="social-link">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <a href="https://www.tiktok.com/@royalxwatch" target="_blank" rel="noopener" class="social-link">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.69a8.18 8.18 0 0 0 4.77 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+      TikTok
+    </a>
+  </div>
+</div>
+
+<!-- ========================= FOOTER ========================= -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">ROYAL<span>X</span></div>
+      <p class="footer-tagline">Lahore's premier destination for luxury timepieces, expert service, and horological heritage. Based in Chandrai, serving Pakistan and beyond.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#products">Collection</a></li>
+        <li><a href="#about">About Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Support</div>
+      <ul class="footer-links">
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://wa.me/[CLIENT PHONE]" target="_blank">WhatsApp Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:[CLIENT PHONE]">[CLIENT PHONE]</a></li>
+        <li><a href="mailto:[CLIENT EMAIL]">[CLIENT EMAIL]</a></li>
+        <li style="color:var(--smoke);font-size:0.85rem;">Chandrai, Lahore<br />Pakistan</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 RoyalX Watches. All rights reserved. · Chandrai, Lahore</div>
+    <div class="footer-copy">Crafted with precision for RoyalX</div>
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/[CLIENT PHONE]?text=Hello%20RoyalX%20Watches%2C%20I%27d%20like%20to%20enquire%20about%20your%20collection." target="_blank" rel="noopener" class="whatsapp-fab" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // ========= SCROLL REVEAL =========
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // ========= HAMBURGER =========
+  const burger = document.getElementById('hamburger');
+  const mMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mMenu.classList.toggle('open');
+  });
+  function closeMobile() {
+    burger.classList.remove('open');
+    mMenu.classList.remove('open');
+  }
+
+  // ========= FAQ =========
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ========= CONTACT FORM =========
+  function submitForm() {
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    const enquiry = document.getElementById('fenquiry').value;
+    const message = document.getElementById('fmessage').value.trim();
+    const status = document.getElementById('formStatus');
+
+    if (!fname || !email || !message) {
+      status.textContent = 'Please fill in your name, email, and message.';
+      status.className = 'form-status error';
+      return;
+    }
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRe.test(email)) {
+      status.textContent = 'Please enter a valid email address.';
+      status.className = 'form-status error';
+      return;
+    }
+
+    // Build mailto
+    const subject = encodeURIComponent(`RoyalX Enquiry: ${enquiry || 'General'} – ${fname} ${lname}`);
+    const body = encodeURIComponent(
+      `Name: ${fname} ${lname}\nEmail: ${email}\nPhone: ${phone}\nEnquiry: ${enquiry}\n\nMessage:\n${message}`
+    );
+    window.location.href = `mailto:[CLIENT EMAIL]?subject=${subject}&body=${body}`;
+
+    status.textContent = 'Your message is ready to send. Your email client will open shortly.';
+    status.className = 'form-status success';
+  }
+
+  // ========= PRODUCT WHATSAPP =========
+  function openWhatsApp(productName) {
+    const msg = encodeURIComponent(`Hello RoyalX Watches, I'm interested in the ${productName}. Could you please share more details?`);
+    window.open(`https://wa.me/[CLIENT PHONE]?text=${msg}`, '_blank');
+  }
+
+  // ========= NAV SCROLL EFFECT =========
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(13,13,13,0.98)'
+      : 'rgba(13,13,13,0.85)';
+  });
+</script>
+</body>
+</html>
